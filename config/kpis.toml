@@ -1,0 +1,74 @@
+# Each KPI has a question for the LLM providers and a pattern for the offline rules provider.
+# The pattern must have one capture group with the number.
+
+[[kpi]]
+id = "revenue_invoiced"
+area = "Revenue"
+name = "Invoiced revenue"
+unit = "USD"
+question = "What was the total invoiced revenue for the month (actual, not the target)?"
+keywords = ["invoiced", "revenue", "total"]
+pattern = 'Total invoiced revenue for \w+: USD ([\d,]+)'
+
+[[kpi]]
+id = "new_clients"
+area = "Revenue"
+name = "New clients signed"
+unit = "clients"
+question = "How many new clients were signed during the month?"
+keywords = ["signed", "new", "clients"]
+pattern = 'signed (\d+) new clients'
+
+[[kpi]]
+id = "workshops_delivered"
+area = "Programs"
+name = "Workshops delivered"
+unit = "workshops"
+question = "How many workshops were delivered during the month?"
+keywords = ["workshops", "delivered"]
+pattern = 'Workshops delivered: (\d+)'
+
+[[kpi]]
+id = "total_attendance"
+area = "Programs"
+name = "Total attendance"
+unit = "people"
+question = "What was the total attendance across all events during the month?"
+keywords = ["attendance", "events", "people"]
+pattern = 'Total attendance across all events reached ([\d,]+) people'
+
+[[kpi]]
+id = "videos_published"
+area = "Audiovisual"
+name = "Videos published"
+unit = "videos"
+question = "How many videos were published during the month?"
+keywords = ["published", "videos"]
+pattern = 'published (\d+) videos'
+
+[[kpi]]
+id = "avg_watch_time"
+area = "Audiovisual"
+name = "Average watch time"
+unit = "minutes"
+question = "What was the average watch time per video, in minutes?"
+keywords = ["watch", "time", "analytics", "minutes"]
+pattern = 'average watch time (?:was|of) ([\d.]+) minutes'
+
+[[kpi]]
+id = "volunteer_hours"
+area = "Community"
+name = "Volunteer hours"
+unit = "hours"
+question = "How many volunteer hours were logged during the month?"
+keywords = ["volunteers", "hours", "logged"]
+pattern = 'Volunteers logged ([\d,]+) hours'
+
+[[kpi]]
+id = "grant_applications"
+area = "Community"
+name = "Grant applications submitted"
+unit = "applications"
+question = "How many grant applications were submitted during the month?"
+keywords = ["grant", "applications", "submitted"]
+pattern = 'submitted (\d+) grant applications'

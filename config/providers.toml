@@ -1,0 +1,33 @@
+# Providers are tried in order. A provider without its API key in the environment is skipped,
+# so the demo runs with no keys at all and falls through to the offline rules provider.
+#
+# retires_on: set it when a provider announces a model deprecation (YYYY-MM-DD).
+# `python -m ekpi check-models` warns 30 days before and the cascade skips the model after that date.
+
+[[provider]]
+name = "openai"
+kind = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+retires_on = ""
+
+[[provider]]
+name = "groq"
+kind = "openai_compatible"
+base_url = "https://api.groq.com/openai/v1"
+model = "llama-3.3-70b-versatile"
+api_key_env = "GROQ_API_KEY"
+retires_on = ""
+
+[[provider]]
+name = "openrouter"
+kind = "openai_compatible"
+base_url = "https://openrouter.ai/api/v1"
+model = "meta-llama/llama-3.3-70b-instruct"
+api_key_env = "OPENROUTER_API_KEY"
+retires_on = ""
+
+[[provider]]
+name = "rules"
+kind = "rules"
